@@ -1,0 +1,530 @@
+{
+  "version": "iwsdk.scene.v1",
+  "units": "meters",
+  "components": {
+    "com.iwsdk.components.IBLGradient": {
+      "sky": [
+        0.95,
+        0.93,
+        0.98,
+        1
+      ],
+      "equator": [
+        0.78,
+        0.74,
+        0.8,
+        1
+      ],
+      "ground": [
+        0.3,
+        0.3,
+        0.4,
+        1
+      ],
+      "intensity": 0.6
+    }
+  },
+  "environment": {
+    "toneMapping": "aces",
+    "exposure": 1,
+    "shadows": true,
+    "shadowMapType": "pcf"
+  },
+  "resources": {},
+  "nodes": [
+    {
+      "id": "trame",
+      "name": "Trame au sol",
+      "content": {
+        "type": "asset",
+        "asset": "trame"
+      },
+      "transform": {
+        "position": [
+          0,
+          0.003,
+          0
+        ]
+      }
+    },
+    {
+      "id": "win-journal",
+      "name": "Fenetre journal",
+      "content": {
+        "type": "asset",
+        "asset": "grip"
+      },
+      "transform": {
+        "position": [
+          -1.4339,
+          1.05,
+          -1.2465
+        ],
+        "rotationDeg": [
+          0,
+          49,
+          0
+        ]
+      },
+      "components": {
+        "NacreWindow": {
+          "key": "journal"
+        },
+        "RayInteractable": {},
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        }
+      },
+      "children": [
+        {
+          "id": "panel-journal",
+          "name": "Panneau journal",
+          "content": {
+            "type": "asset",
+            "asset": "ui-journal"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.37,
+              0
+            ],
+            "scale": 0.16
+          },
+          "components": {
+            "PokeInteractable": {},
+            "RayInteractable": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "win-dashboard",
+      "name": "Fenetre dashboard",
+      "content": {
+        "type": "asset",
+        "asset": "grip"
+      },
+      "transform": {
+        "position": [
+          -0.818,
+          1.02,
+          -1.7149
+        ],
+        "rotationDeg": [
+          0,
+          25.5,
+          0
+        ]
+      },
+      "components": {
+        "NacreWindow": {
+          "key": "dashboard"
+        },
+        "RayInteractable": {},
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        }
+      },
+      "children": [
+        {
+          "id": "panel-dashboard",
+          "name": "Panneau dashboard",
+          "content": {
+            "type": "asset",
+            "asset": "ui-dashboard"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.43,
+              0
+            ],
+            "scale": 0.16
+          },
+          "components": {
+            "PokeInteractable": {},
+            "RayInteractable": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "win-conversation",
+      "name": "Fenetre conversation",
+      "content": {
+        "type": "asset",
+        "asset": "grip"
+      },
+      "transform": {
+        "position": [
+          0.0,
+          1.02,
+          -1.9
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "components": {
+        "NacreWindow": {
+          "key": "conversation"
+        },
+        "RayInteractable": {},
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        }
+      },
+      "children": [
+        {
+          "id": "panel-conversation",
+          "name": "Panneau conversation",
+          "content": {
+            "type": "asset",
+            "asset": "ui-conversation"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.44,
+              0
+            ],
+            "scale": 0.165
+          },
+          "components": {
+            "PokeInteractable": {},
+            "RayInteractable": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "win-platform",
+      "name": "Fenetre platform",
+      "content": {
+        "type": "asset",
+        "asset": "grip"
+      },
+      "transform": {
+        "position": [
+          0.818,
+          1.1,
+          -1.7149
+        ],
+        "rotationDeg": [
+          0,
+          -25.5,
+          0
+        ]
+      },
+      "components": {
+        "NacreWindow": {
+          "key": "platform"
+        },
+        "RayInteractable": {},
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        }
+      },
+      "children": [
+        {
+          "id": "panel-platform",
+          "name": "Panneau platform",
+          "content": {
+            "type": "asset",
+            "asset": "ui-platform"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.36,
+              0
+            ],
+            "scale": 0.16
+          },
+          "components": {
+            "PokeInteractable": {},
+            "RayInteractable": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "win-agent-scribe",
+      "name": "Fenetre agent-scribe",
+      "content": {
+        "type": "asset",
+        "asset": "grip"
+      },
+      "transform": {
+        "position": [
+          1.4339,
+          1.5,
+          -1.2465
+        ],
+        "rotationDeg": [
+          0,
+          -49,
+          0
+        ]
+      },
+      "components": {
+        "NacreWindow": {
+          "key": "agent-scribe"
+        },
+        "RayInteractable": {},
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        }
+      },
+      "children": [
+        {
+          "id": "panel-agent-scribe",
+          "name": "Panneau agent-scribe",
+          "content": {
+            "type": "asset",
+            "asset": "ui-agent"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.27,
+              0
+            ],
+            "scale": 0.145
+          },
+          "components": {
+            "PokeInteractable": {},
+            "RayInteractable": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "win-agent-eclaireur",
+      "name": "Fenetre agent-eclaireur",
+      "content": {
+        "type": "asset",
+        "asset": "grip"
+      },
+      "transform": {
+        "position": [
+          1.4339,
+          1.12,
+          -1.2465
+        ],
+        "rotationDeg": [
+          0,
+          -49,
+          0
+        ]
+      },
+      "components": {
+        "NacreWindow": {
+          "key": "agent-eclaireur"
+        },
+        "RayInteractable": {},
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        }
+      },
+      "children": [
+        {
+          "id": "panel-agent-eclaireur",
+          "name": "Panneau agent-eclaireur",
+          "content": {
+            "type": "asset",
+            "asset": "ui-agent"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.27,
+              0
+            ],
+            "scale": 0.145
+          },
+          "components": {
+            "PokeInteractable": {},
+            "RayInteractable": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-orb",
+      "name": "Orbe vocal",
+      "content": {
+        "type": "asset",
+        "asset": "pearl-orb"
+      },
+      "transform": {
+        "position": [
+          0,
+          1.08,
+          -0.72
+        ]
+      },
+      "components": {
+        "VoiceOrb": {},
+        "RayInteractable": {},
+        "PokeInteractable": {}
+      }
+    },
+    {
+      "id": "dock",
+      "name": "Dock orbe",
+      "content": {
+        "type": "asset",
+        "asset": "ui-dock"
+      },
+      "transform": {
+        "position": [
+          0,
+          0.95,
+          -0.76
+        ],
+        "rotationDeg": [
+          -35,
+          0,
+          0
+        ],
+        "scale": 0.12
+      },
+      "components": {
+        "RayInteractable": {},
+        "PokeInteractable": {}
+      }
+    },
+    {
+      "id": "shadow-catcher",
+      "name": "Shadow Catcher",
+      "framingRole": "support",
+      "transform": {
+        "position": [
+          0,
+          0.001,
+          -1.35
+        ]
+      },
+      "components": {
+        "ShadowCatcher": {
+          "size": [
+            6,
+            6
+          ],
+          "opacity": 0.25
+        }
+      }
+    },
+    {
+      "id": "key-light",
+      "name": "Key Light",
+      "transform": {
+        "position": [
+          -2.3541,
+          11.2763,
+          1.762
+        ],
+        "rotationDeg": [
+          -73.3982,
+          -11.3134,
+          0
+        ]
+      },
+      "components": {
+        "DirectionalLight": {
+          "color": [
+            1,
+            0.945,
+            0.87,
+            1
+          ],
+          "intensity": 2,
+          "castShadow": true,
+          "shadowMapSize": "1024",
+          "shadowCameraSize": 6,
+          "shadowCameraNear": 2,
+          "shadowCameraFar": 24,
+          "shadowRadius": 5,
+          "shadowBias": -0.0004,
+          "shadowNormalBias": 0.02
+        }
+      }
+    },
+    {
+      "id": "fill-light",
+      "name": "Fill Light",
+      "components": {
+        "HemisphereLight": {
+          "skyColor": [
+            0.96,
+            0.94,
+            0.9,
+            1
+          ],
+          "groundColor": [
+            0.55,
+            0.52,
+            0.48,
+            1
+          ],
+          "intensity": 1
+        }
+      }
+    },
+    {
+      "id": "win-admin",
+      "name": "Fenetre admin",
+      "content": {
+        "type": "asset",
+        "asset": "grip"
+      },
+      "transform": {
+        "position": [
+          0,
+          1.12,
+          -1.2
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "components": {
+        "NacreWindow": {
+          "key": "admin"
+        },
+        "RayInteractable": {},
+        "DistanceGrabbable": {
+          "movementMode": "MoveFromTarget"
+        }
+      },
+      "children": [
+        {
+          "id": "panel-admin",
+          "name": "Panneau admin",
+          "content": {
+            "type": "asset",
+            "asset": "ui-admin"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.5,
+              0
+            ],
+            "scale": 0.17
+          },
+          "components": {
+            "PokeInteractable": {},
+            "RayInteractable": {}
+          }
+        }
+      ]
+    }
+  ]
+}

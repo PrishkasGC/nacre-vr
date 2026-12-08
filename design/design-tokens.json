@@ -1,0 +1,35 @@
+{
+  "$schema": "nacre-design-tokens/v1",
+  "source": "Repris des maquettes NACRE fusion (Voile + Trame + Mousse), /workspace/maquettes_pilotage/fusion (lecture seule)",
+  "color": {
+    "encre":     { "hex": "#0C1224", "role": "fond profond, texte sur surfaces claires" },
+    "marine":    { "hex": "#3D6E8C", "role": "surfaces secondaires, etat 'en ecoute'" },
+    "champagne": { "hex": "#E8C981", "role": "accent principal, libelles, orbe actif" },
+    "peche":     { "hex": "#E7A894", "role": "alertes douces, agent humain" },
+    "lilas":     { "hex": "#C4B0DC", "role": "agents IA, nouvelle plateforme" },
+    "sarcelle":  { "hex": "#7BA3A0", "role": "succes, outils" },
+    "sable":     { "hex": "#F4EFE6", "role": "texte principal sur fond sombre" },
+    "perle":     { "hex": "#F2E4D4", "role": "highlights nacres, pastilles" },
+    "encre-voile": { "hex": "#121A33", "opacity": 0.78, "role": "fond translucide des panneaux (Voile)" },
+    "filet":     { "hex": "#FFECD6", "opacity": 0.22, "role": "bordure 1 px des surfaces" }
+  },
+  "font": {
+    "titre":  { "family": "Syne", "weights": [700, 800], "tracking": "-0.05em" },
+    "texte":  { "family": "Geist", "weights": [400, 600] },
+    "accent": { "family": "Instrument Serif", "style": "italic" },
+    "eyebrow": { "family": "Geist", "weight": 600, "size": "10-12", "tracking": "0.2em", "case": "upper", "color": "champagne @ 78%" }
+  },
+  "radius": { "mousse-sm": 12, "mousse-md": 20, "mousse-lg": 28, "pill": 999 },
+  "spatial": {
+    "unites": "UIKit : 1 unite = 1 cm ; scene : metres",
+    "arc_rayon_m": 1.55,
+    "hauteur_centre_m": 1.45,
+    "angles_deg": [-66, -34, 0, 34, 66],
+    "orbe_position_m": [0, 1.02, -0.62]
+  },
+  "esthetique": {
+    "voile": "surfaces translucides encre-voile, reflets perle, orbe nacre irise",
+    "trame": "grille fine au sol + eyebrows majuscules espacees, colonnes alignees",
+    "mousse": "arrondis genereux, pastilles pleines peche/lilas/champagne/sarcelle"
+  }
+}

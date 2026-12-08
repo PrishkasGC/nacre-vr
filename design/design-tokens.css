@@ -1,0 +1,8 @@
+/* NACRE - design tokens (miroir de design-tokens.json) */
+:root{
+  --encre:#0C1224; --marine:#3D6E8C; --champagne:#E8C981; --peche:#E7A894;
+  --lilas:#C4B0DC; --sarcelle:#7BA3A0; --sable:#F4EFE6; --perle:#F2E4D4;
+  --encre-voile:rgba(18,26,51,.78); --filet:rgba(255,236,214,.22);
+  --f-titre:"Syne",sans-serif; --f-texte:"Geist",sans-serif; --f-accent:"Instrument Serif",serif;
+  --r-sm:12px; --r-md:20px; --r-lg:28px;
+}

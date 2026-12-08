@@ -1,0 +1,152 @@
+<style>
+  @font-face { font-family: 'Syne'; src: url('./fonts/Syne-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Syne'; src: url('./fonts/Syne-ExtraBold.ttf'); font-weight: 800; }
+  @font-face { font-family: 'Geist'; src: url('./fonts/Geist-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Geist'; src: url('./fonts/Geist-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Serif'; src: url('./fonts/InstrumentSerif-Italic.ttf'); font-weight: 400; }
+
+  .voile {
+    flex-direction: column; padding: 22px; gap: 14px;
+    background-color: rgba(18, 26, 51, 0.82);
+    border-radius: 28px; border-width: 1.5px; border-color: rgba(255, 236, 214, 0.28);
+  }
+  .head { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .titles { flex-direction: column; gap: 4px; flex-shrink: 1; }
+  .eyebrow { font-family: 'Geist'; font-weight: 600; font-size: 11px; letter-spacing: 2.2px; color: #E8C981; opacity: 0.85; }
+  .title { font-family: 'Syne'; font-weight: 800; font-size: 30px; letter-spacing: -1.2px; color: #FFF9F0; }
+  .lead { font-family: 'Serif'; font-size: 19px; color: #F4EFE6; opacity: 0.88; }
+  .body { font-family: 'Geist'; font-weight: 400; font-size: 15px; line-height: 21px; color: #F4EFE6; }
+  .muted { font-family: 'Geist'; font-weight: 400; font-size: 12px; color: #F4EFE6; opacity: 0.6; }
+  .k { font-family: 'Geist'; font-weight: 600; font-size: 10px; letter-spacing: 1.8px; color: #E8C981; opacity: 0.75; }
+  .ctrls { flex-direction: row; gap: 6px; }
+  .ctrl {
+    width: 34px; height: 34px; border-radius: 17px; align-items: center; justify-content: center;
+    background-color: rgba(242, 228, 212, 0.14); border-width: 1px; border-color: rgba(255, 236, 214, 0.3);
+    color: #F4EFE6; cursor: pointer;
+  }
+  .ctrl:hover { background-color: rgba(242, 228, 212, 0.3); }
+  .close:hover { background-color: rgba(231, 168, 148, 0.9); color: #0C1224; }
+  .card {
+    flex-direction: column; gap: 6px; padding: 14px; border-radius: 20px;
+    background-color: rgba(242, 228, 212, 0.08); border-width: 1px; border-color: rgba(255, 236, 214, 0.18);
+  }
+  .row { flex-direction: row; gap: 10px; align-items: center; }
+  .pill { padding-left: 11px; padding-right: 11px; padding-top: 5px; padding-bottom: 5px; border-radius: 999px;
+          font-family: 'Geist'; font-weight: 600; font-size: 11px; color: #0C1224; background-color: #F2E4D4; }
+  .dot { width: 10px; height: 10px; border-radius: 5px; }
+  .rule { height: 1px; background-color: rgba(255, 236, 214, 0.18); }
+</style>
+<div class="voile" style="width: 560px">
+  <div class="head">
+    <div class="titles">
+      <div class="eyebrow">ADMINISTRATION</div>
+      <div class="title">Admin</div>
+      <div class="lead">Banquier, Interface, Performance.</div>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl" id="btn-shrink"><Minus width="16" height="16" /></div>
+      <div class="ctrl" id="btn-grow"><Plus width="16" height="16" /></div>
+      <div class="ctrl close" id="btn-close"><X width="16" height="16" /></div>
+    </div>
+  </div>
+  <div class="row" style="gap: 6px">
+    <div class="pill" id="tab-banquier" style="background-color: #F2E4D4">Banquier</div>
+    <div class="pill" id="tab-interface" style="background-color: #F2E4D4">Interface</div>
+    <div class="pill" id="tab-performance" style="background-color: #F2E4D4">Performance</div>
+  </div>
+  <div id="sec-banquier" style="flex-direction: column; gap: 10px">
+    <div class="row" style="gap: 10px">
+      <div class="card" style="flex-grow: 1; flex-basis: 0; background-color: rgba(232, 201, 129, 0.9)"><div class="k" style="color: #0C1224">AUJOURD HUI</div><div class="title" id="cost-day" style="color: #0C1224; font-size: 28px">1,84 EUR</div></div>
+      <div class="card" style="flex-grow: 1; flex-basis: 0; background-color: rgba(196, 176, 220, 0.9)"><div class="k" style="color: #0C1224">CE MOIS</div><div class="title" id="cost-month" style="color: #0C1224; font-size: 28px">21,30 EUR</div></div>
+      <div class="card" style="flex-grow: 1; flex-basis: 0"><div class="k">SESSION VOIX</div><div class="title" id="cost-session" style="font-size: 28px">0,12 EUR</div></div>
+    </div>
+    <div class="card" style="gap: 10px">
+      <div class="row" style="justify-content: space-between"><div class="k">COUT PAR AGENT</div><div class="pill" style="background-color: #E7A894">DONNEES FICTIVES</div></div>
+      <div style="flex-direction: column; gap: 4px">
+        <div class="row" style="justify-content: space-between"><div class="body" style="font-size: 13px">Scribe</div><div class="muted" id="cost-0">0,62 EUR</div></div>
+        <div style="height: 7px; border-radius: 4px; background-color: rgba(242, 228, 212, 0.12)"><div id="cost-bar-0" style="width: 62%; height: 7px; border-radius: 4px; background-color: #C4B0DC" /></div>
+      </div>
+      <div style="flex-direction: column; gap: 4px">
+        <div class="row" style="justify-content: space-between"><div class="body" style="font-size: 13px">Eclaireur</div><div class="muted" id="cost-1">0,41 EUR</div></div>
+        <div style="height: 7px; border-radius: 4px; background-color: rgba(242, 228, 212, 0.12)"><div id="cost-bar-1" style="width: 41%; height: 7px; border-radius: 4px; background-color: #7BA3A0" /></div>
+      </div>
+      <div style="flex-direction: column; gap: 4px">
+        <div class="row" style="justify-content: space-between"><div class="body" style="font-size: 13px">Voix Grok (simulee)</div><div class="muted" id="cost-2">0,12 EUR</div></div>
+        <div style="height: 7px; border-radius: 4px; background-color: rgba(242, 228, 212, 0.12)"><div id="cost-bar-2" style="width: 12%; height: 7px; border-radius: 4px; background-color: #E8C981" /></div>
+      </div>
+    </div>
+    <div class="card" style="gap: 10px">
+      <div class="row" style="justify-content: space-between"><div class="k">BUDGET MENSUEL</div><div class="body" id="budget-value">25,00 EUR</div></div>
+      <div class="row" style="justify-content: space-between"><div class="muted" id="budget-used">Consomme : 85 %</div>
+        <div class="row" style="gap: 6px">      <div class="pill" id="budget-minus" style="background-color: #F2E4D4">- 5 EUR</div>
+      <div class="pill" id="budget-plus" style="background-color: #F2E4D4">+ 5 EUR</div>
+</div></div>
+      <div class="row" style="justify-content: space-between"><div class="k">SEUILS D ALERTE</div>
+        <div class="row" style="gap: 6px"><div class="pill" id="thr-0" style="background-color: #7BA3A0">50 %</div><div class="pill" id="thr-1" style="background-color: #E8C981">80 %</div><div class="pill" id="thr-2" style="background-color: #E7A894">100 %</div></div></div>
+      <div class="body" id="budget-alert" style="font-size: 13px; color: #E8C981">Seuil 80 % franchi (donnees fictives)</div>
+    </div>
+  </div>
+  <div id="sec-interface" style="display: none; flex-direction: column; gap: 10px">
+    <div class="card" style="gap: 8px"><div class="k">DISPOSITION</div><div class="row" style="gap: 6px">      <div class="pill" id="lay-arc" style="background-color: #E8C981">Arc</div>
+      <div class="pill" id="lay-grid" style="background-color: #F2E4D4">Grille</div>
+</div></div>
+    <div class="row" style="gap: 10px">
+      <div class="card" style="flex-grow: 1; flex-basis: 0; gap: 8px"><div class="k">TAILLE</div><div class="row" style="gap: 6px">      <div class="pill" id="size-minus" style="background-color: #F2E4D4">- </div>
+      <div class="pill" id="size-plus" style="background-color: #F2E4D4">+ </div>
+</div></div>
+      <div class="card" style="flex-grow: 1; flex-basis: 0; gap: 8px"><div class="k">OPACITE</div><div class="row" style="gap: 6px">      <div class="pill" id="op-minus" style="background-color: #F2E4D4">- </div>
+      <div class="pill" id="op-plus" style="background-color: #F2E4D4">+ </div>
+</div></div>
+    </div>
+    <div class="card" style="gap: 8px"><div class="k">ACCENT (PALETTE NACRE)</div><div class="row" style="gap: 8px">
+      <div class="ctrl" id="accent-champagne" style="background-color: rgba(232, 201, 129, 1.0)" />
+      <div class="ctrl" id="accent-peche" style="background-color: rgba(231, 168, 148, 1.0)" />
+      <div class="ctrl" id="accent-lilas" style="background-color: rgba(196, 176, 220, 1.0)" />
+      <div class="ctrl" id="accent-sarcelle" style="background-color: rgba(123, 163, 160, 1.0)" />
+      <div class="ctrl" id="accent-marine" style="background-color: rgba(61, 110, 140, 1.0)" />
+    </div></div>
+    <div class="card" style="gap: 8px"><div class="k">PANNEAUX</div><div class="row" style="gap: 6px">      <div class="pill" id="panel-remove" style="background-color: #E7A894">Retirer Eclaireur</div>
+      <div class="pill" id="panel-add" style="background-color: #7BA3A0">Ajouter Eclaireur</div>
+</div></div>
+    <div class="row" style="justify-content: space-between"><div class="muted" id="iface-history">Historique : 0 changement</div>      <div class="pill" id="iface-undo" style="background-color: #F2E4D4">Annuler</div>
+</div>
+  </div>
+  <div id="sec-performance" style="display: none; flex-direction: column; gap: 10px">
+    <div class="row" style="justify-content: space-between"><div class="muted" id="perf-status">Aucune analyse lancee</div>      <div class="pill" id="perf-analyze" style="background-color: #E8C981">Analyser</div>
+</div>
+    <div id="perf-list" style="display: none; flex-direction: column; gap: 8px">
+    <div class="card" id="reco-0" style="gap: 8px">
+      <div class="row" style="justify-content: space-between"><div class="pill" style="background-color: #7BA3A0">PERFORMANCE</div><div class="muted" id="reco-impact-0">impact moyen</div></div>
+      <div class="body" id="reco-text-0" style="font-size: 13px; line-height: 18px">Reduire la frequence de rendu des panneaux inactifs (30 -> 10 i/s).</div>
+      <div class="row" style="justify-content: flex-end; gap: 6px">
+        <div class="ctrl" id="reco-no-0" style="width: 90px; height: 30px; border-radius: 15px"><div class="body" style="font-size: 12px">Refuser</div></div>
+        <div class="ctrl" id="reco-yes-0" style="width: 90px; height: 30px; border-radius: 15px; background-color: rgba(123, 163, 160, 0.95)"><div class="body" id="reco-yes-label-0" style="font-size: 12px; color: #0C1224; font-weight: 600">Valider</div></div>
+      </div>
+    </div>
+    <div class="card" id="reco-1" style="gap: 8px">
+      <div class="row" style="justify-content: space-between"><div class="pill" style="background-color: #E8C981">COUTS</div><div class="muted" id="reco-impact-1">-30 % cout agent</div></div>
+      <div class="body" id="reco-text-1" style="font-size: 13px; line-height: 18px">Basculer Eclaireur sur un modele moins cher pour la veille.</div>
+      <div class="row" style="justify-content: flex-end; gap: 6px">
+        <div class="ctrl" id="reco-no-1" style="width: 90px; height: 30px; border-radius: 15px"><div class="body" style="font-size: 12px">Refuser</div></div>
+        <div class="ctrl" id="reco-yes-1" style="width: 90px; height: 30px; border-radius: 15px; background-color: rgba(123, 163, 160, 0.95)"><div class="body" id="reco-yes-label-1" style="font-size: 12px; color: #0C1224; font-weight: 600">Valider</div></div>
+      </div>
+    </div>
+    <div class="card" id="reco-2" style="gap: 8px">
+      <div class="row" style="justify-content: space-between"><div class="pill" style="background-color: #C4B0DC">SECURITE</div><div class="muted" id="reco-impact-2">fenetre reduite</div></div>
+      <div class="body" id="reco-text-2" style="font-size: 13px; line-height: 18px">Raccourcir la duree du jeton ephemere voix (300 s -> 120 s).</div>
+      <div class="row" style="justify-content: flex-end; gap: 6px">
+        <div class="ctrl" id="reco-no-2" style="width: 90px; height: 30px; border-radius: 15px"><div class="body" style="font-size: 12px">Refuser</div></div>
+        <div class="ctrl" id="reco-yes-2" style="width: 90px; height: 30px; border-radius: 15px; background-color: rgba(123, 163, 160, 0.95)"><div class="body" id="reco-yes-label-2" style="font-size: 12px; color: #0C1224; font-weight: 600">Valider</div></div>
+      </div>
+    </div>
+    <div class="card" id="reco-3" style="gap: 8px">
+      <div class="row" style="justify-content: space-between"><div class="pill" style="background-color: #E7A894">CONFIDENTIALITE</div><div class="muted" id="reco-impact-3">deja retire</div></div>
+      <div class="body" id="reco-text-3" style="font-size: 13px; line-height: 18px">Retirer la telemetrie @meta-quest/metavr.</div>
+      <div class="row" style="justify-content: flex-end; gap: 6px">
+        <div class="ctrl" id="reco-no-3" style="width: 90px; height: 30px; border-radius: 15px"><div class="body" style="font-size: 12px">Refuser</div></div>
+        <div class="ctrl" id="reco-yes-3" style="width: 90px; height: 30px; border-radius: 15px; background-color: rgba(123, 163, 160, 0.95)"><div class="body" id="reco-yes-label-3" style="font-size: 12px; color: #0C1224; font-weight: 600">Valider</div></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
