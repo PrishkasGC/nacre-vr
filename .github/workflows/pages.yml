@@ -38,6 +38,10 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          # First deploy creates the Pages site (source: GitHub Actions).
+          # The cloud token cannot call the Pages API; the workflow token can.
+          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
